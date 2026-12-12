@@ -296,7 +296,7 @@
             <div class="md:w-1/2 text-center md:text-left">
                 <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Hola, soy Lili</h2>
                 <p class="text-gray-600 leading-relaxed mb-4">
-                    Crecí entre agujas, tiza y costuras. En Colombia, mi madre ha dedicado toda su vida a los arreglos y alteraciones; con ella aprendí a coser desde niña. Luego me profesionalicé en Diseño de Moda con énfasis in Patronaje Industrial en las Unidades Tecnológicas de Santander y hoy lidero la experiencia en Costura Latina.
+                    Crecí entre agujas, tiza y costuras. En Colombia, mi madre ha dedicado toda su vida a los arreglos y alteraciones; con ella aprendí a coser desde niña. Luego me profesionalicé en Diseño de Moda con énfasis en Patronaje Industrial en las Unidades Tecnológicas de Santander y hoy lidero la experiencia en Costura Latina.
                     Mi misión aquí en Gold Coast es cuidar las prendas de nuestra comunidad hispana y devolverles su mejor versión. Hago todo tipo de arreglos; en pantalones, mantengo el dobladillo “original” para que el look siga siendo de fábrica.
                 </p>
             </div>
@@ -656,14 +656,13 @@
             formContainer.appendChild(loadingMessage);
             submitButton.disabled = true;
 
-            const payload = {
-                nombre: document.getElementById('nombre-presupuesto').value.trim(),
-                correo: document.getElementById('correo-presupuesto').value.trim(),
-                pais: document.getElementById('whatsapp-prefix').value,
-                whatsapp: document.getElementById('whatsapp-number').value.trim(),
-                descripcion: document.getElementById('descripcion-presupuesto').value.trim(),
-                aceptoPoliticas: privacyPolicyCheckbox.checked
-            };
+            const params = new URLSearchParams();
+            params.append('nombre', document.getElementById('nombre-presupuesto').value.trim());
+            params.append('correo', document.getElementById('correo-presupuesto').value.trim());
+            params.append('pais', document.getElementById('whatsapp-prefix').value);
+            params.append('whatsapp', document.getElementById('whatsapp-number').value.trim());
+            params.append('descripcion', document.getElementById('descripcion-presupuesto').value.trim());
+            params.append('aceptoPoliticas', String(privacyPolicyCheckbox.checked));
 
             const feedbackMessage = document.createElement('p');
             feedbackMessage.className = 'form-feedback-message mt-4 text-lg font-semibold';
@@ -672,10 +671,7 @@
                 await fetch(APPS_SCRIPT_URL, {
                     method: 'POST',
                     mode: 'no-cors',
-                    headers: {
-                        'Content-Type': 'text/plain;charset=utf-8'
-                    },
-                    body: JSON.stringify(payload)
+                    body: params
                 });
 
                 loadingMessage.remove();
