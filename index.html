@@ -6,20 +6,20 @@
     <title>Costura Latina: Confianza, Detalle y Calidad Hechos a Mano</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- SheetJS (XLSX) CDN para exportar a Excel (.xlsx) -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <!-- Google Fonts - Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Custom styles for the Inter font and smooth scrolling */
         body {
             font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
-            background-color: #FADDE1; /* Un rosa suave para el fondo general del body */
+            background-color: #FADDE1;
             color: #333;
             background-image: none;
         }
-        /* Custom styles for the carousel (no longer needed for video, but keeping for reference if carousel returns) */
         .carousel-container {
             position: relative;
             width: 100%;
@@ -56,7 +56,6 @@
         .carousel-button:hover {
             background-color: rgba(255, 255, 255, 0.9);
         }
-        /* Custom styles for icon backgrounds */
         .icon-bg {
             background-color: #ffe4e6;
             padding: 0.75rem;
@@ -65,7 +64,6 @@
             align-items: center;
             justify-content: center;
         }
-        /* Style for the form button */
         .form-button {
             background-color: #f06292;
             color: white;
@@ -82,7 +80,6 @@
             opacity: 0.6;
             cursor: not-allowed;
         }
-        /* Responsive video container */
         .video-responsive {
             position: relative;
             padding-bottom: 56.25%;
@@ -99,7 +96,6 @@
             height: 100%;
             border: 0;
         }
-        /* Ensure content blocks have a background so text is readable over the background image */
         section {
             background-color: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(2px);
@@ -111,8 +107,6 @@
         #sobre-nosotros, #servicios, #presupuesto, #redes-sociales, #encuentranos, #faq {
             background-color: rgba(255, 255, 255, 0.9);
         }
-
-        /* Hero section specific styles */
         #hero-section {
             background-image: url('https://github.com/Bafanador/Costura-Latina/blob/main/WhatsApp%20Image%202025-08-10%20at%207.44.43%20AM.jpeg?raw=true');
             background-size: cover;
@@ -196,8 +190,6 @@
             height: 100%;
             border: 0;
         }
-
-        /* Styles for FAQ accordion */
         .accordion-item {
             background-color: white;
             border-radius: 0.75rem;
@@ -648,7 +640,7 @@
         privacyPolicyCheckbox.addEventListener('change', validateForm);
         validateForm();
 
-        // Local form submission handler (sin backend)
+        // Exportar envío a archivo Excel (.xlsx) sin Render ni backend remoto
         form.addEventListener('submit', function(e) {
             e.preventDefault();
 
@@ -663,9 +655,33 @@
                 existingMessage.remove();
             }
 
+            const nombre = document.getElementById('nombre-presupuesto').value.trim();
+            const correo = document.getElementById('correo-presupuesto').value.trim();
+            const whatsappPrefix = document.getElementById('whatsapp-prefix').value;
+            const whatsappNumber = document.getElementById('whatsapp-number').value.trim();
+            const descripcion = document.getElementById('descripcion-presupuesto').value.trim();
+            const aceptoPrivacidad = privacyPolicyCheckbox.checked ? 'Sí' : 'No';
+            const fechaRegistro = new Date().toLocaleString('es-ES');
+
+            const filaExcel = [{
+                Fecha: fechaRegistro,
+                Nombre: nombre,
+                Correo: correo || 'No indicado',
+                WhatsApp: `${whatsappPrefix} ${whatsappNumber}`,
+                Descripcion: descripcion,
+                Politica_Privacidad: aceptoPrivacidad
+            }];
+
+            const worksheet = XLSX.utils.json_to_sheet(filaExcel);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Solicitudes');
+
+            const nombreArchivo = `presupuesto_costura_latina_${Date.now()}.xlsx`;
+            XLSX.writeFile(workbook, nombreArchivo);
+
             const confirmationMessage = document.createElement('p');
             confirmationMessage.className = 'form-feedback-message mt-4 text-lg font-semibold text-green-600';
-            confirmationMessage.textContent = '¡Solicitud registrada correctamente! Nos pondremos en contacto contigo pronto.';
+            confirmationMessage.textContent = `¡Solicitud guardada en Excel (${nombreArchivo})!`;
 
             formContainer.appendChild(confirmationMessage);
             form.reset();
