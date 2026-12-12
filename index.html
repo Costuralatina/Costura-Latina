@@ -570,8 +570,7 @@
     </footer>
 
     <script>
-        // Reemplaza esta URL por la URL de implementación de tu Web App de Google Apps Script
-        const APPS_SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_GOOGLE_APPS_SCRIPT';
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzGIMqbV540QHsicgQjzvFKJSpKZV98qf93eHwBFdp0qnvZy1ItKMLpx0gtieiGnwp95g/exec';
 
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -642,11 +641,6 @@
 
             if (submitButton.disabled) {
                 alert('Por favor, completa todos los campos requeridos y acepta las políticas de privacidad.');
-                return;
-            }
-
-            if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('PEGA_AQUI_')) {
-                alert('Configura primero la URL de tu Web App de Google Apps Script en APPS_SCRIPT_URL.');
                 return;
             }
 
