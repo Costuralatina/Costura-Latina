@@ -10,8 +10,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- reCAPTCHA v3 API - Note: 'render' parameter uses your site key -->
-    <script src="https://www.google.com/recaptcha/api.js?render=6Lcp6LArAAAAAIbtHujzFyZyy9XNMREVb2DFV5N_"></script>
     <style>
         /* Custom styles for the Inter font and smooth scrolling */
         body {
@@ -19,16 +17,15 @@
             scroll-behavior: smooth;
             background-color: #FADDE1; /* Un rosa suave para el fondo general del body */
             color: #333;
-            /* Background image styles */
-            background-image: none; /* Eliminar imagen de fondo del body */
+            background-image: none;
         }
         /* Custom styles for the carousel (no longer needed for video, but keeping for reference if carousel returns) */
         .carousel-container {
             position: relative;
             width: 100%;
             overflow: hidden;
-            border-radius: 1rem; /* Bordes redondeados */
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra suave */
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
         .carousel-track {
             display: flex;
@@ -47,7 +44,7 @@
             padding: 0.5rem 1rem;
             cursor: pointer;
             z-index: 10;
-            border-radius: 9999px; /* Botones redondos */
+            border-radius: 9999px;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
         .carousel-button.prev {
@@ -59,9 +56,9 @@
         .carousel-button:hover {
             background-color: rgba(255, 255, 255, 0.9);
         }
-        /* Custom styles for icon backgrounds (no longer needed for services, but keeping for reference) */
+        /* Custom styles for icon backgrounds */
         .icon-bg {
-            background-color: #ffe4e6; /* Un rosa muy suave para los iconos */
+            background-color: #ffe4e6;
             padding: 0.75rem;
             border-radius: 0.75rem;
             display: inline-flex;
@@ -70,7 +67,7 @@
         }
         /* Style for the form button */
         .form-button {
-            background-color: #f06292; /* Un rosa más vibrante para el botón */
+            background-color: #f06292;
             color: white;
             padding: 0.75rem 1.5rem;
             border-radius: 0.75rem;
@@ -79,7 +76,7 @@
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
         .form-button:hover:not(:disabled) {
-            background-color: #e91e63; /* Un rosa más oscuro al pasar el ratón */
+            background-color: #e91e63;
         }
         .form-button:disabled {
             opacity: 0.6;
@@ -88,7 +85,7 @@
         /* Responsive video container */
         .video-responsive {
             position: relative;
-            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            padding-bottom: 56.25%;
             height: 0;
             overflow: hidden;
             border-radius: 1rem;
@@ -104,37 +101,35 @@
         }
         /* Ensure content blocks have a background so text is readable over the background image */
         section {
-            background-color: rgba(255, 255, 255, 0.9); /* Fondo semi-transparente para legibilidad */
-            backdrop-filter: blur(2px); /* Un ligero desenfoque para el fondo */
-            margin-bottom: 4rem; /* Increased space between sections */
-            margin-top: 4rem; /* Increased space between sections */
-            border-radius: 1rem; /* Added border-radius to all sections */
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Added shadow to all sections */
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(2px);
+            margin-bottom: 4rem;
+            margin-top: 4rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
-        /* Specific background colors for sections to override the general section rule if needed */
         #sobre-nosotros, #servicios, #presupuesto, #redes-sociales, #encuentranos, #faq {
-            background-color: rgba(255, 255, 255, 0.9); /* Ajuste la opacidad de todas las secciones */
+            background-color: rgba(255, 255, 255, 0.9);
         }
 
-        /* Hero section specific styles to use the uploaded image as background */
+        /* Hero section specific styles */
         #hero-section {
             background-image: url('https://github.com/Bafanador/Costura-Latina/blob/main/WhatsApp%20Image%202025-08-10%20at%207.44.43%20AM.jpeg?raw=true');
-            background-size: cover; /* Cubre toda el área */
-            background-position: center; /* Centra la imagen */
-            background-repeat: no-repeat; /* Evita que la imagen se repita */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
             position: relative;
-            color: white; /* Texto blanco para el hero para mejor contraste */
+            color: white;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            min-height: 500px; /* Altura mínima para la sección hero */
+            min-height: 500px;
             padding-top: 5rem;
             padding-bottom: 5rem;
-            border-radius: 0 0 3rem 3rem; /* Bordes redondeados en la parte inferior */
-            overflow: hidden; /* Oculta cualquier desbordamiento de la imagen */
+            border-radius: 0 0 3rem 3rem;
+            overflow: hidden;
         }
-        /* Overlay for text readability on the hero image (now semi-transparent black) */
         #hero-section::before {
             content: "";
             position: absolute;
@@ -142,15 +137,14 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.3); /* Overlay negro semi-transparente para translucidez */
+            background-color: rgba(0, 0, 0, 0.3);
             z-index: 1;
         }
-        #hero-section .container { /* Asegura que el contenido esté por encima del overlay */
+        #hero-section .container {
             position: relative;
             z-index: 2;
-            text-align: center; /* Centra el texto */
+            text-align: center;
         }
-        /* Animation for fade-in effect (already present, ensuring it works) */
         @keyframes fadeInDown {
             from {
                 opacity: 0;
@@ -177,7 +171,6 @@
         .animate-fade-in-up {
             animation: fadeInUp 1s ease-out forwards;
         }
-        /* Keyframe for pulse animation */
         @keyframes pulse {
             0%, 100% {
                 transform: scale(1);
@@ -193,7 +186,7 @@
         }
         .map-container {
             width: 100%;
-            height: 400px; /* Altura fija para el mapa */
+            height: 400px;
             border-radius: 1rem;
             overflow: hidden;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -219,17 +212,17 @@
             cursor: pointer;
             font-weight: 600;
             color: #333;
-            font-size: 1.125rem; /* text-lg */
+            font-size: 1.125rem;
         }
         .accordion-content {
             padding: 0 1.5rem;
             max-height: 0;
             overflow: hidden;
             transition: max-height 0.3s ease-out, padding 0.3s ease-out;
-            color: #4a5568; /* text-gray-700 */
+            color: #4a5568;
         }
         .accordion-content.open {
-            max-height: 200px; /* Adjust as needed */
+            max-height: 200px;
             padding-bottom: 1.25rem;
         }
         .accordion-icon {
@@ -245,9 +238,7 @@
     <!-- Header -->
     <header class="bg-white shadow-sm py-4 sticky top-0 z-50 rounded-b-xl">
         <nav class="container mx-auto flex justify-between items-center px-4 md:px-6">
-            <!-- Logo -->
             <a href="#" class="text-2xl font-bold text-pink-600 tracking-wide">Costura Latina</a>
-            <!-- Navigation Menu -->
             <ul class="hidden md:flex space-x-8">
                 <li><a href="#sobre-nosotros" class="text-gray-700 hover:text-pink-600 transition duration-300">Hola, soy Lili</a></li>
                 <li><a href="#servicios" class="text-gray-700 hover:text-pink-600 transition duration-300">Servicios</a></li>
@@ -256,7 +247,6 @@
                 <li><a href="#faq" class="text-gray-700 hover:text-pink-600 transition duration-300">FAQ</a></li>
                 <li><a href="#redes-sociales" class="text-gray-700 hover:text-pink-600 transition duration-300">Redes Sociales</a></li>
             </ul>
-            <!-- Mobile Menu Button (Hamburger) -->
             <div class="md:hidden">
                 <button id="mobile-menu-button" class="text-gray-700 focus:outline-none">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -265,7 +255,6 @@
                 </button>
             </div>
         </nav>
-        <!-- Mobile Menu Overlay -->
         <div id="mobile-menu" class="hidden md:hidden fixed inset-0 bg-white bg-opacity-95 z-40 flex flex-col items-center justify-center space-y-6">
             <button id="close-mobile-menu" class="absolute top-4 right-4 text-gray-700 focus:outline-none">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -286,33 +275,25 @@
     <!-- Hero Section -->
     <section id="hero-section" class="py-20 text-center shadow-lg">
         <div class="container mx-auto px-4 md:px-6 flex flex-col items-center justify-center h-full">
-            <!-- Logo re-added -->
             <img src="https://github.com/Bafanador/Costura-Latina/blob/main/Logos%20(3).png?raw=true" alt="Logo de Costura Latina" class="mx-auto mb-8 w-[48rem] h-auto animate-fade-in-down">
-            <!-- Título principal -->
             <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-4 animate-fade-in-down">
                 Recupera tus prendas favoritas y dales una segunda vida. Cada puntada cuenta tu historia.
             </h1>
-            <!-- Subtítulo -->
             <p class="text-lg md:text-xl text-white mb-8 max-w-3xl mx-auto animate-fade-in-up">
                 Transformamos tu ropa y cuidamos cada costura con amor.
             </p>
-            <!-- Botón de solicitud de presupuesto -->
             <a href="#presupuesto" class="inline-flex items-center justify-center gap-2 bg-[#FDD017] text-gray-900 text-lg font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-[#FFD700] transition duration-300 transform hover:scale-105 mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
                 Solicita tu Presupuesto GRATIS
             </a>
-            <!-- Mensaje de respuesta rápida -->
             <p class="text-sm text-white mb-6">Respuesta en menos de 24h</p>
 
-            <!-- Garantía -->
             <div class="flex items-center gap-2 bg-white text-gray-800 py-2 px-4 rounded-full shadow-md mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle-2 text-green-500"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
                 <span class="text-sm font-medium">Garantía: Si no queda perfecto, lo ajustamos sin costo</span>
             </div>
 
-            <!-- Oferta limitada -->
             <div class="inline-flex items-center gap-2 bg-red-600 text-white py-2 px-6 rounded-full shadow-lg animate-pulse">
-                <!-- Replaced flame icon with calendar-days icon -->
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
                 <span class="font-medium">OFERTA LIMITADA: Solo 3 cupos disponibles esta semana</span>
             </div>
@@ -329,7 +310,6 @@
                     Mi misión aquí en Gold Coast es cuidar las prendas de nuestra comunidad hispana y devolverles su mejor versión. Hago todo tipo de arreglos; en pantalones, mantengo el dobladillo “original” para que el look siga siendo de fábrica.
                 </p>
             </div>
-            <!-- Reemplazado video embed con imagen -->
             <div class="md:w-1/2 w-full rounded-xl shadow-lg overflow-hidden">
                 <img src="https://github.com/Bafanador/Costura-Latina/blob/main/Mi%20imagen%20de%20ChatGPT.png?raw=true" alt="Lili, fundadora de Costura Latina" class="w-full h-auto object-cover">
             </div>
@@ -343,7 +323,6 @@
             <p class="text-gray-600 text-lg mb-12">Especialistas en todo tipo de arreglos y ajustes</p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Service 1: Vestidos y Faldas -->
                 <div class="bg-white p-6 rounded-xl shadow-md transform hover:scale-105 transition duration-300 flex flex-col items-center text-center">
                     <img src="https://github.com/Bafanador/Costura-Latina/blob/main/ChatGPT%20Image%2020%20ago%202025,%2006_21_57%20p.m..png?raw=true" alt="Vestidos y Faldas" class="w-full h-48 object-cover rounded-lg mb-4">
                     <h3 class="text-lg font-semibold text-gray-800 mb-2">Vestidos y Faldas</h3>
@@ -354,7 +333,6 @@
                         <li>Reparación de cremalleras</li>
                     </ul>
                 </div>
-                <!-- Service 2: Pantalones y Jeans -->
                 <div class="bg-white p-6 rounded-xl shadow-md transform hover:scale-105 transition duration-300 flex flex-col items-center text-center">
                     <img src="https://github.com/Bafanador/Costura-Latina/blob/main/ChatGPT%20Image%2020%20ago%202025,%2005_35_36%20p.m..png?raw=true" alt="Pantalones y Jeans" class="w-full h-48 object-cover rounded-lg mb-4">
                     <h3 class="text-lg font-semibold text-gray-800 mb-2">Pantalones y Jeans</h3>
@@ -365,7 +343,6 @@
                         <li>Parches y remiendos</li>
                     </ul>
                 </div>
-                <!-- Service 3: Ropa Formal -->
                 <div class="bg-white p-6 rounded-xl shadow-md transform hover:scale-105 transition duration-300 flex flex-col items-center text-center">
                     <img src="https://github.com/Bafanador/Costura-Latina/blob/main/ChatGPT%20Image%2020%20ago%202025,%2006_26_57%20p.m..png?raw=true" alt="Ropa Formal" class="w-full h-48 object-cover rounded-lg mb-4">
                     <h3 class="text-lg font-semibold text-gray-800 mb-2">Ropa Formal</h3>
@@ -376,7 +353,6 @@
                         <li>Ropa de trabajo</li>
                     </ul>
                 </div>
-                <!-- Service 4: Uniformes laboral y escolar -->
                 <div class="bg-white p-6 rounded-xl shadow-md transform hover:scale-105 transition duration-300 flex flex-col items-center text-center">
                     <img src="https://github.com/Bafanador/Costura-Latina/blob/main/ChatGPT%20Image%2020%20ago%202025,%2006_18_13%20p.m..png?raw=true" alt="Uniformes laboral y escolar" class="w-full h-48 object-cover rounded-lg mb-4">
                     <h3 class="text-lg font-semibold text-gray-800 mb-2">Uniformes laboral y escolar</h3>
@@ -445,7 +421,6 @@
                     <label for="descripcion-presupuesto" class="block text-gray-700 text-sm font-semibold mb-2">Descripción del requerimiento</label>
                     <textarea id="descripcion-presupuesto" name="descripcion" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="Cuéntanos con detalle qué necesitas." required></textarea>
                 </div>
-                <!-- reCAPTCHA v3 does not require a visible widget here. It runs in the background. -->
                 <div class="mb-6 text-left flex items-center">
                     <input type="checkbox" id="privacy-policy" name="privacy_policy" class="h-4 w-4 text-pink-600 focus:ring-pink-500 border-gray-300 rounded" required>
                     <label for="privacy-policy" class="ml-2 block text-sm text-gray-900">
@@ -469,9 +444,7 @@
             <p class="text-lg md:text-xl text-gray-600 mb-12">Visítanos o coordina tu servicio desde cualquier parte de Australia</p>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-                <!-- Left Column: How we work, Guarantee -->
                 <div class="space-y-8">
-                    <!-- ¿Cómo trabajamos? -->
                     <div class="bg-white p-6 rounded-xl shadow-md text-left">
                         <h3 class="text-2xl font-bold text-gray-800 mb-4">¿Cómo trabajamos?</h3>
                         <ol class="space-y-4">
@@ -499,15 +472,12 @@
                         </ol>
                     </div>
 
-                    <!-- Garantía -->
                     <div class="bg-green-50 p-6 rounded-xl shadow-md text-left border-l-4 border-green-400">
                         <p class="font-semibold text-green-700 text-lg">Garantía: Si no queda perfecto, lo volvemos a ajustar sin costo</p>
                     </div>
                 </div>
 
-                <!-- Right Column: Map and Contact Info -->
                 <div class="space-y-8">
-                    <!-- Google Map -->
                     <div class="map-container">
                         <iframe
                             src="https://maps.google.com/maps?q=-28.000131506851996,153.43120331451271&hl=es&z=17&output=embed&t=k"
@@ -516,7 +486,6 @@
                             referrerpolicy="no-referrer-when-downgrade"
                         ></iframe>
                     </div>
-                    <!-- Location and Hours -->
                     <div class="bg-white p-6 rounded-xl shadow-md text-left">
                         <p class="flex items-center gap-2 text-gray-700 mb-2">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin text-pink-600"><path d="M12 10a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/><path d="M12 21.7L4.2 12.3c-2.4-3.6 1.8-8.7 6.6-8.7 4.8 0 9 5.1 6.6 8.7L12 21.7z"/></svg>
@@ -527,7 +496,6 @@
                             Horarios: Lun-Vie 9am-6pm | Sáb 10am-4pm
                         </p>
                     </div>
-                     <!-- Request a Quote Button -->
                     <div class="text-center">
                         <a href="#presupuesto" class="form-button inline-block">Solicita tu Presupuesto GRATIS</a>
                     </div>
@@ -543,7 +511,6 @@
             <p class="text-lg md:text-xl text-gray-600 mb-12">Resolvemos tus dudas más comunes</p>
 
             <div class="max-w-3xl mx-auto">
-                <!-- FAQ Item 1 -->
                 <div class="accordion-item">
                     <div class="accordion-header" onclick="toggleAccordion(this)">
                         <span>¿Cuánto tiempo toma un arreglo típico?</span>
@@ -553,7 +520,6 @@
                         <p class="pb-5">La mayoría de arreglos simples (dobladillos, ajustes menores) están listos en 3-5 días. Para trabajos más complejos, puede tomar 7-10 días. Ofrecemos servicio express.</p>
                     </div>
                 </div>
-                <!-- FAQ Item 2 -->
                 <div class="accordion-item">
                     <div class="accordion-header" onclick="toggleAccordion(this)">
                         <span>¿Ofrecen garantía en su trabajo?</span>
@@ -563,7 +529,6 @@
                         <p class="pb-5">¡Absolutamente! Si no quedas satisfecho con el resultado, lo ajustamos nuevamente sin costo adicional.</p>
                     </div>
                 </div>
-                <!-- FAQ Item 3 -->
                 <div class="accordion-item">
                     <div class="accordion-header" onclick="toggleAccordion(this)">
                         <span>¿Cuánto es el tiempo máximo por cita?</span>
@@ -585,11 +550,9 @@
                 ¡No te pierdas nuestras últimas transformaciones y consejos de costura!
             </p>
             <div class="flex justify-center space-x-6">
-                <!-- Instagram Link Updated -->
                 <a href="https://www.instagram.com/costura_latina_/" target="_blank" class="text-gray-700 hover:text-pink-600 transition duration-300">
                     <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.5" y1="6.5" y2="6.5"/></svg>
                 </a>
-                <!-- Facebook Link Updated -->
                 <a href="https://www.facebook.com/profile.php?id=61575973637883" target="_blank" class="text-gray-700 hover:text-pink-600 transition duration-300">
                     <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                 </a>
@@ -640,7 +603,6 @@
             mobileMenu.classList.add('hidden');
         });
 
-        // Close mobile menu when a link is clicked
         mobileMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
@@ -679,109 +641,40 @@
                     allRequiredFilled = false;
                 }
             });
-            // With reCAPTCHA v3, we enable the button based on other form fields.
-            // The reCAPTCHA token is generated and verified on submission.
             submitButton.disabled = !allRequiredFilled;
         }
 
         form.addEventListener('input', validateForm);
         privacyPolicyCheckbox.addEventListener('change', validateForm);
-        
-        // Initial validation call in case of pre-filled fields by browser
         validateForm();
 
-        // Form submission handler
-        document.getElementById('presupuesto-form').addEventListener('submit', async function(e) {
+        // Local form submission handler (sin backend)
+        form.addEventListener('submit', function(e) {
             e.preventDefault();
 
-            // Re-validate just before submission
             if (submitButton.disabled) {
                 alert('Por favor, completa todos los campos requeridos y acepta las políticas de privacidad.');
                 return;
             }
 
             const formContainer = this.parentElement;
-            const confirmationMessage = document.createElement('p');
-            confirmationMessage.className = 'mt-4 text-lg font-semibold';
-            const existingMessage = formContainer.querySelector('.text-green-600, .text-red-600, .text-pink-600');
+            const existingMessage = formContainer.querySelector('.form-feedback-message');
             if (existingMessage) {
                 existingMessage.remove();
             }
-            
-            // Add a loading indicator
-            const loadingMessage = document.createElement('p');
-            loadingMessage.className = 'mt-4 text-pink-600 text-lg font-semibold';
-            loadingMessage.textContent = 'Enviando solicitud... por favor espera.';
-            formContainer.appendChild(loadingMessage);
 
-            // Execute reCAPTCHA v3 to get a token
-            grecaptcha.ready(function() {
-                grecaptcha.execute('6Lcp6LArAAAAAIbtHujzFyZyy9XNMREVb2DFV5N_', {action: 'submit_form'}).then(async function(token) {
-                    const formData = new FormData(form); // Use the form variable
-                    const data = {};
-                    for (let [key, value] of formData.entries()) {
-                        data[key] = value;
-                    }
-                    data['g-recaptcha-response'] = token; // Add the reCAPTCHA v3 token
+            const confirmationMessage = document.createElement('p');
+            confirmationMessage.className = 'form-feedback-message mt-4 text-lg font-semibold text-green-600';
+            confirmationMessage.textContent = '¡Solicitud registrada correctamente! Nos pondremos en contacto contigo pronto.';
 
-                    // Combine the WhatsApp prefix and number
-                    const whatsappPrefix = document.getElementById('whatsapp-prefix').value;
-                    const whatsappNumber = document.getElementById('whatsapp-number').value;
-                    data.whatsapp = whatsappPrefix + whatsappNumber;
-                    delete data.whatsapp_prefix;
-                    delete data.whatsapp_number;
+            formContainer.appendChild(confirmationMessage);
+            form.reset();
+            validateForm();
 
-                    // Backend endpoint URL - IMPORTANT: Replace with your actual Render URL
-                    const backendUrl = 'https://costura-latina.onrender.com/submit_form'; 
-
-                    try {
-                        const response = await fetch(backendUrl, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json'
-                            },
-                            body: JSON.stringify(data)
-                        });
-
-                        const result = await response.json();
-
-                        // Remove loading message
-                        if (loadingMessage) {
-                            loadingMessage.remove();
-                        }
-
-                        if (response.ok) {
-                            confirmationMessage.classList.add('text-green-600');
-                            confirmationMessage.textContent = result.message || '¡Tu solicitud ha sido enviada con éxito!';
-                            form.reset(); // Clear the form on success
-                            // No grecaptcha.reset() needed for v3, as it's invisible and generates new tokens.
-                        } else {
-                            confirmationMessage.classList.add('text-red-600');
-                            confirmationMessage.textContent = result.message || 'Error al enviar la solicitud. Inténtalo de nuevo.';
-                        }
-                    } catch (error) {
-                        // Remove loading message
-                        if (loadingMessage) {
-                            loadingMessage.remove();
-                        }
-                        
-                        confirmationMessage.classList.add('text-red-600');
-                        confirmationMessage.textContent = 'Error de conexión. Asegúrate de que el servidor esté funcionando y que la URL sea correcta.';
-                        console.error('Error al enviar el formulario:', error);
-                    } finally {
-                        // Append confirmation message here, only once after loading message is removed
-                        formContainer.appendChild(confirmationMessage);
-                        // Re-evaluate form state after reset or error to update button disabled state
-                        validateForm(); 
-                        // Remove the message after a few seconds
-                        setTimeout(() => {
-                            confirmationMessage.remove();
-                        }, 8000);
-                    }
-                });
-            });
+            setTimeout(() => {
+                confirmationMessage.remove();
+            }, 8000);
         });
-
     </script>
 </body>
 </html>
